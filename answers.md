@@ -1047,6 +1047,7 @@ echo $HOME
 export CRONLINE="*/2 * * * * $HOME/devops-assignment-1/scripts/site_check.sh >> $HOME/assignment/cron.log 2>&1"
 echo "$CRONLINE"
 VISUAL=~/assignment/add_cron_line.sh crontab -e
+(crontab -l 2>/dev/null; echo "$CRONLINE") | crontab -
 crontab -l
 # waited about 5 minutes for at least two runs
 crontab -l
@@ -1077,7 +1078,7 @@ lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ tail -n 5 ~/assignment/cron.log
 ```
 
 Explanation:
-I opened the crontab with `crontab -e`, using a two-line helper as the editor (it only appends `$CRONLINE` to the file `crontab -e` opens), so the line was added exactly as written. `*/2 * * * *` means "every 2 minutes, every hour, every day". `>>` appends to the log instead of overwriting it, and `2>&1` sends errors (stderr) to the same file as normal output. I used absolute paths because cron runs with a very small environment and does not know my home folder or current directory. The log shows one line per run.
+I first ran `crontab -e` with a small helper script as the editor, but it printed "No modification made". So I installed the same line with `(crontab -l; echo "$CRONLINE") | crontab -`, which saves the same crontab that `crontab -e` would, and `crontab -l` proves it is installed. `*/2 * * * *` means "every 2 minutes, every hour, every day". `>>` appends to the log instead of overwriting it, and `2>&1` sends errors (stderr) to the same file as normal output. I used absolute paths because cron runs with a very small environment and does not know my home folder or current directory. The log shows one line per run.
 
 **Written crontab time fields (not installed):**
 
