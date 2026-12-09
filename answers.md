@@ -885,7 +885,22 @@ ls -l scripts
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p6t1]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ cp ~/kit/devops-assignment-1/scripts/*.sh scripts/
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ chmod +x scripts/*.sh
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ ls -l scripts
+total 12
+-rwxr-xr-x 1 lenovo lenovo 818 Dec  9 22:52 backup_linux.sh
+-rwxr-xr-x 1 lenovo lenovo 475 Dec  9 22:52 site_check.sh
+-rwxr-xr-x 1 lenovo lenovo 348 Dec  9 22:52 sys_report.sh
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ ./scripts/sys_report.sh
+===== System Report =====
+Hostname     : DESKTOP-4FSP014
+Date         : 2026-12-09
+Current user : lenovo
+
+Disk usage of / :
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.0G  954G   1% /
 ```
 
 Explanation:
@@ -931,7 +946,20 @@ tar -tzf "$(ls -t ~/assignment/backups/*.tar.gz | head -n 1)"
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p6t2ok]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ ./scripts/backup_linux.sh
+Backup created: /home/lenovo/assignment/backups/linux-2026-12-09-2252.tar.gz
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo $?
+0
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ ls ~/assignment/backups
+linux-2026-12-09-2252.tar.gz
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ tar -tzf "$(ls -t ~/assignment/backups/*.tar.gz | head -n 1)"
+linux/
+linux/server.log
+linux/report.txt
+linux/run.sh
+linux/data/
+linux/data/reports/
+linux/data/archive/
 ```
 
 Commands (source folder missing):
@@ -944,7 +972,12 @@ mv ~/assignment/linux_renamed ~/assignment/linux
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p6t2fail]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ mv ~/assignment/linux ~/assignment/linux_renamed
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ ./scripts/backup_linux.sh
+ERROR: source folder /home/lenovo/assignment/linux does not exist. Backup cancelled.
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo $?
+1
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ mv ~/assignment/linux_renamed ~/assignment/linux
 ```
 
 Explanation:
@@ -985,7 +1018,21 @@ sudo systemctl start apache2
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p6t3]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ sudo systemctl start apache2
+Job for apache2.service failed because the control process exited with error code.
+See "systemctl status apache2.service" and "journalctl -xeu apache2.service" for details.
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ ./scripts/site_check.sh
+2026-12-09 22:52:09 OK
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo $?
+0
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ sudo systemctl stop apache2
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ ./scripts/site_check.sh
+2026-12-09 22:52:09 OK
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo $?
+0
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ sudo systemctl start apache2
+Job for apache2.service failed because the control process exited with error code.
+See "systemctl status apache2.service" and "journalctl -xeu apache2.service" for details.
 ```
 
 Explanation:
@@ -1008,7 +1055,25 @@ tail -n 5 ~/assignment/cron.log
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p6t4]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ sudo systemctl enable --now cron
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo $HOME
+/home/lenovo
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ export CRONLINE="*/2 * * * * $HOME/devops-assignment-1/scripts/site_check.sh >> $HOME/assignment/cron.log 2>&1"
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "$CRONLINE"
+*/2 * * * * /home/lenovo/devops-assignment-1/scripts/site_check.sh >> /home/lenovo/assignment/cron.log 2>&1
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ VISUAL=~/assignment/add_cron_line.sh crontab -e
+no crontab for lenovo - using an empty one
+No modification made
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ (crontab -l 2>/dev/null; echo "$CRONLINE") | crontab -
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ crontab -l
+*/2 * * * * /home/lenovo/devops-assignment-1/scripts/site_check.sh >> /home/lenovo/assignment/cron.log 2>&1
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ crontab -l
+*/2 * * * * /home/lenovo/devops-assignment-1/scripts/site_check.sh >> /home/lenovo/assignment/cron.log 2>&1
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ tail -n 5 ~/assignment/cron.log
+2026-12-09 22:54:02 OK
+2026-12-09 22:56:02 OK
 ```
 
 Explanation:
