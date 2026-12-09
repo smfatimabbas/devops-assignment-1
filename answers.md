@@ -662,7 +662,85 @@ sudo journalctl -u apache2 --since today --no-pager
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p5t1]
+lenovo@DESKTOP-4FSP014:~$ sudo apt install -y apache2
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Reading package lists...
+Building dependency tree...
+Reading state information...
+apache2 is already the newest version (2.4.66-2ubuntu2.9).
+Solving dependencies...
+Summary:
+  Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 133
+lenovo@DESKTOP-4FSP014:~$ systemctl status apache2 --no-pager
+× apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Wed 2026-12-09 21:54:40 PKT; 50min ago
+ Invocation: 7ab54622f67e448781a2eefc5da98078
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 1606 (code=exited, status=1/FAILURE)
+     Status: "Reading configuration..."
+   Mem peak: 2.8M
+        CPU: 189ms
+
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: (98)Address already in use: AH00072: make_sock: could not bind to address [::]:80
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: (98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: no listening sockets available, shutting down
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: AH00015: Unable to open logs
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: apache2.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: apache2.service: Failed with result 'exit-code'.
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: Failed to start apache2.service - The Apache HTTP Server.
+lenovo@DESKTOP-4FSP014:~$ sudo systemctl stop apache2
+lenovo@DESKTOP-4FSP014:~$ systemctl status apache2 --no-pager
+× apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Wed 2026-12-09 21:54:40 PKT; 50min ago
+ Invocation: 7ab54622f67e448781a2eefc5da98078
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 1606 (code=exited, status=1/FAILURE)
+     Status: "Reading configuration..."
+   Mem peak: 2.8M
+        CPU: 189ms
+
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: (98)Address already in use: AH00072: make_sock: could not bind to address [::]:80
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: (98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: no listening sockets available, shutting down
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: AH00015: Unable to open logs
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: apache2.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: apache2.service: Failed with result 'exit-code'.
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: Failed to start apache2.service - The Apache HTTP Server.
+lenovo@DESKTOP-4FSP014:~$ systemctl is-active apache2
+failed
+lenovo@DESKTOP-4FSP014:~$ sudo systemctl start apache2
+Job for apache2.service failed because the control process exited with error code.
+See "systemctl status apache2.service" and "journalctl -xeu apache2.service" for details.
+lenovo@DESKTOP-4FSP014:~$ systemctl is-active apache2
+failed
+lenovo@DESKTOP-4FSP014:~$ sudo systemctl enable apache2
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+lenovo@DESKTOP-4FSP014:~$ systemctl is-enabled apache2
+enabled
+lenovo@DESKTOP-4FSP014:~$ sudo journalctl -u apache2 --since today --no-pager
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: (98)Address already in use: AH00072: make_sock: could not bind to address [::]:80
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: (98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: no listening sockets available, shutting down
+Dec 09 21:54:40 DESKTOP-4FSP014 apachectl[1606]: AH00015: Unable to open logs
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: apache2.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: apache2.service: Failed with result 'exit-code'.
+Dec 09 21:54:40 DESKTOP-4FSP014 systemd[1]: Failed to start apache2.service - The Apache HTTP Server.
+Dec 09 22:44:57 DESKTOP-4FSP014 systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 09 22:44:58 DESKTOP-4FSP014 apachectl[3315]: (98)Address already in use: AH00072: make_sock: could not bind to address [::]:80
+Dec 09 22:44:58 DESKTOP-4FSP014 apachectl[3315]: (98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80
+Dec 09 22:44:58 DESKTOP-4FSP014 apachectl[3315]: no listening sockets available, shutting down
+Dec 09 22:44:58 DESKTOP-4FSP014 apachectl[3315]: AH00015: Unable to open logs
+Dec 09 22:44:58 DESKTOP-4FSP014 systemd[1]: apache2.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 22:44:58 DESKTOP-4FSP014 systemd[1]: apache2.service: Failed with result 'exit-code'.
+Dec 09 22:44:58 DESKTOP-4FSP014 systemd[1]: Failed to start apache2.service - The Apache HTTP Server.
 ```
 
 ![Part 5 Task 1](screenshots/p5t1.png)
@@ -681,12 +759,19 @@ printenv APP_ENV
 
 Output (first terminal):
 ```text
-PASTE YOUR OUTPUT HERE [p5t2]
+lenovo@DESKTOP-4FSP014:~$ export APP_ENV=staging
+lenovo@DESKTOP-4FSP014:~$ echo $APP_ENV
+staging
+lenovo@DESKTOP-4FSP014:~$ printenv APP_ENV
+staging
 ```
 
 Commands and output (a new terminal window):
 ```text
-PASTE YOUR OUTPUT HERE [p5t2new]
+lenovo@DESKTOP-4FSP014:~$ echo $APP_ENV
+
+lenovo@DESKTOP-4FSP014:~$ printenv APP_ENV
+(printenv printed nothing: APP_ENV does not exist in this new terminal)
 ```
 
 ![Part 5 Task 2](screenshots/p5t2.png)
@@ -713,7 +798,50 @@ cat ~/.ssh/id_partner.pub
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p5t3]
+lenovo@DESKTOP-4FSP014:~$ hostname -I
+172.30.233.213 
+lenovo@DESKTOP-4FSP014:~$ sudo systemctl enable --now ssh
+Synchronizing state of ssh.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable ssh
+lenovo@DESKTOP-4FSP014:~$ ssh-keygen -t ed25519 -f ~/.ssh/id_partner -N "" -C "fatim@devops"
+Generating public/private ed25519 key pair.
+Your identification has been saved in /home/lenovo/.ssh/id_partner
+Your public key has been saved in /home/lenovo/.ssh/id_partner.pub
+The key fingerprint is:
+SHA256:4+iJi1DSbwpSq9RRVbvtz7eKMQazu45KIFdwaxc0Cq8 fatim@devops
+The key's randomart image is:
++--[ED25519 256]--+
+|   o ..=..       |
+|    = + o .      |
+|     B . .       |
+| .  = .   o      |
+|..+E    S+ .     |
+| ++oo  o .=      |
+|+...o.. .. =     |
+|o+ +.o .. o *  . |
+|. o oo+..+.. +o..|
++----[SHA256]-----+
+lenovo@DESKTOP-4FSP014:~$ ssh-copy-id -o StrictHostKeyChecking=accept-new -i ~/.ssh/id_partner.pub $USER@localhost
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/lenovo/.ssh/id_partner.pub"
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with: "ssh -i /home/lenovo/.ssh/id_partner -o 'StrictHostKeyChecking=accept-new' 'lenovo@localhost'"
+and check to make sure that only the key(s) you wanted were added.
+
+lenovo@DESKTOP-4FSP014:~$ ssh -o BatchMode=yes -i ~/.ssh/id_partner $USER@localhost "whoami; hostname; echo Logged in without typing a password"
+lenovo
+DESKTOP-4FSP014
+Logged in without typing a password
+lenovo@DESKTOP-4FSP014:~$ echo "Hello from Fatim" > ~/assignment/hello-from-fatim.txt
+lenovo@DESKTOP-4FSP014:~$ scp -i ~/.ssh/id_partner ~/assignment/hello-from-fatim.txt $USER@localhost:~/
+lenovo@DESKTOP-4FSP014:~$ ssh -i ~/.ssh/id_partner $USER@localhost "ls -l ~/hello-from-fatim.txt; cat ~/.ssh/authorized_keys"
+-rw-r--r-- 1 lenovo lenovo 17 Dec  9 22:50 /home/lenovo/hello-from-fatim.txt
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIZUh2gdzxelCLDD3nfQdOpIlFYUnLpMvScgiWiXtr5 fatim@devops
+lenovo@DESKTOP-4FSP014:~$ cat ~/.ssh/id_partner.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIZUh2gdzxelCLDD3nfQdOpIlFYUnLpMvScgiWiXtr5 fatim@devops
 ```
 
 ![Part 5 Task 3](screenshots/p5t3.png)
