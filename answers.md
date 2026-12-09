@@ -349,7 +349,25 @@ git commit -m "Add description to README"
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p3t3]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "Practice assignment for the DevOps midterm." >> README.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git add README.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -m "Add description to README"
+[main 37be10b] Add description to README
+ 1 file changed, 1 insertion(+)
 ```
 
 Explanation:
@@ -369,7 +387,19 @@ git log --oneline
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p3t4]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git remote add origin git@github.com:smfatimabbas/devops-assignment-1.git
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git push -u origin main
+To github.com:smfatimabbas/devops-assignment-1.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git remote -v
+origin	git@github.com:smfatimabbas/devops-assignment-1.git (fetch)
+origin	git@github.com:smfatimabbas/devops-assignment-1.git (push)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git log --oneline
+37be10b Add description to README
+5b66e6e Part 2: Linux command line
+6bdf810 Part 1: DevOps concepts answers
+dd06af7 Add README, answers file and .gitignore for logs, tmp and .env
 ```
 
 Explanation:
