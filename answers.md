@@ -428,7 +428,40 @@ git log --oneline --graph
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p4t1]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch -c add-notes
+Switched to a new branch 'add-notes'
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "# Notes" > notes.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git add notes.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -m "Add notes.md"
+[add-notes daa63eb] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "Branches let me work without touching main." >> notes.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -am "Add first note to notes.md"
+[add-notes 334b8c1] Add first note to notes.md
+ 1 file changed, 1 insertion(+)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git merge add-notes
+Updating f5b29b3..334b8c1
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git branch -d add-notes
+Deleted branch add-notes (was 334b8c1).
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git log --oneline --graph
+* 334b8c1 Add first note to notes.md
+* daa63eb Add notes.md
+* f5b29b3 Part 3: Git and GitHub outputs
+* 37be10b Add description to README
+* 5b66e6e Part 2: Linux command line
+* 6bdf810 Part 1: DevOps concepts answers
+* dd06af7 Add README, answers file and .gitignore for logs, tmp and .env
 ```
 
 Explanation:
@@ -456,12 +489,55 @@ git merge branch-b
 
 Output (including the conflict):
 ```text
-PASTE YOUR OUTPUT HERE [p4t2]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch main
+Already on 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "Hello from main" > greeting.txt
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git add greeting.txt
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -m "Add greeting.txt"
+[main 845ac70] Add greeting.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch -c branch-a
+Switched to a new branch 'branch-a'
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "Hello from A" > greeting.txt
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -am "Change greeting to A"
+[branch-a 2a87690] Change greeting to A
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch -c branch-b
+Switched to a new branch 'branch-b'
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "Hello from B" > greeting.txt
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -am "Change greeting to B"
+[branch-b dab19f0] Change greeting to B
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git switch main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 3 commits.
+  (use "git push" to publish your local commits)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git merge branch-a
+Updating 845ac70..2a87690
+Fast-forward
+ greeting.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git merge branch-b
+Auto-merging greeting.txt
+CONFLICT (content): Merge conflict in greeting.txt
+Automatic merge failed; fix conflicts and then commit the result.
 ```
 
 File with conflict markers:
 ```text
-PASTE YOUR OUTPUT HERE [p4t2conflict]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ cat greeting.txt
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
 ```
 
 Resolving (keeping both greetings):
@@ -476,7 +552,30 @@ git push
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p4t2resolve]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ printf 'Hello from A\nHello from B\n' > greeting.txt
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ cat greeting.txt
+Hello from A
+Hello from B
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git add greeting.txt
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -m "Resolve greeting conflict by keeping both lines"
+[main 4da2c10] Resolve greeting conflict by keeping both lines
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git log --oneline --graph
+*   4da2c10 Resolve greeting conflict by keeping both lines
+|\  
+| * dab19f0 Change greeting to B
+* | 2a87690 Change greeting to A
+|/  
+* 845ac70 Add greeting.txt
+* 334b8c1 Add first note to notes.md
+* daa63eb Add notes.md
+* f5b29b3 Part 3: Git and GitHub outputs
+* 37be10b Add description to README
+* 5b66e6e Part 2: Linux command line
+* 6bdf810 Part 1: DevOps concepts answers
+* dd06af7 Add README, answers file and .gitignore for logs, tmp and .env
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git push
+To github.com:smfatimabbas/devops-assignment-1.git
+   f5b29b3..4da2c10  main -> main
 ```
 
 Explanation:
@@ -518,22 +617,28 @@ A fork is my own copy of my partner's repository on GitHub, where I am allowed t
 
 ## Part 4, Task 4
 
-Commands (after creating issue #ISSUE_NUMBER "Add Part 6 notes" with the label `documentation` on GitHub):
+Commands (after creating issue #1 "Add Part 6 notes" with the label `documentation` on GitHub):
 ```bash
 echo "Part 6 covers Bash scripts and cron." >> notes.md
-git commit -am "Add Part 6 notes to notes.md. Closes #ISSUE_NUMBER"
+git commit -am "Add Part 6 notes to notes.md. Closes #1"
 git push
 ```
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p4t4]
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ echo "Part 6 covers Bash scripts and cron." >> notes.md
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git commit -am "Add Part 6 notes to notes.md. Closes #1"
+[main 6b1765a] Add Part 6 notes to notes.md. Closes #1
+ 1 file changed, 1 insertion(+)
+lenovo@DESKTOP-4FSP014:~/devops-assignment-1$ git push
+To github.com:smfatimabbas/devops-assignment-1.git
+   4da2c10..6b1765a  main -> main
 ```
 
-- **Closed issue:** https://github.com/smfatimabbas/devops-assignment-1/issues/ISSUE_NUMBER
+- **Closed issue:** https://github.com/smfatimabbas/devops-assignment-1/issues/1
 
 Explanation:
-When a commit whose message contains `Closes #ISSUE_NUMBER` reaches the default branch (`main`), GitHub closes that issue automatically and links the commit to it, so the work and the task stay connected.
+When a commit whose message contains `Closes #1` reaches the default branch (`main`), GitHub closes that issue automatically and links the commit to it, so the work and the task stay connected.
 
 ---
 
