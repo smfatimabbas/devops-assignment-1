@@ -4,8 +4,8 @@
 - **Roll number:** 15430
 - **Section:** BSCS
 - **GitHub repository:** https://github.com/smfatimabbas/devops-assignment-1
-- **Partner:** PARTNER_NAME
-- **My PR to my partner:** PR_LINK_MINE
+- **Partner:** Ummesalma Abbas
+- **My PR to my partner:** https://github.com/Ummesalma53/DevOps-Assignment-1/pull/1
 - **My partner's PR to me:** PR_LINK_PARTNER
 
 ---
@@ -589,7 +589,7 @@ Git could not resolve this by itself because both branches changed **the same li
 
 Commands (my contribution to my partner's repository, after forking it on GitHub):
 ```bash
-git clone git@github.com:smfatimabbas/FORK_NAME.git ~/partner-fork
+git clone git@github.com:smfatimabbas/devops-assignment-1-partner.git ~/partner-fork
 cd ~/partner-fork
 git config user.name "Fatim Abbas"
 git config user.email "fatimabbas72@gmail.com"
@@ -604,13 +604,40 @@ git push -u origin add-fatim-tip
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p4t3]
+lenovo@DESKTOP-4FSP014:~$ git clone git@github.com:smfatimabbas/devops-assignment-1-partner.git ~/partner-fork
+Cloning into '/home/lenovo/partner-fork'...
+lenovo@DESKTOP-4FSP014:~$ cd ~/partner-fork
+lenovo@DESKTOP-4FSP014:~/partner-fork$ git config user.name "Fatim Abbas"
+lenovo@DESKTOP-4FSP014:~/partner-fork$ git config user.email "fatimabbas72@gmail.com"
+lenovo@DESKTOP-4FSP014:~/partner-fork$ git switch -c add-fatim-tip
+Switched to a new branch 'add-fatim-tip'
+lenovo@DESKTOP-4FSP014:~/partner-fork$ mkdir -p tips
+lenovo@DESKTOP-4FSP014:~/partner-fork$ printf 'Commit small changes often with clear messages.\nNever commit secrets; keep them in .env and ignore it.\nAutomate repeated tasks with scripts and cron.\n' > tips/fatim.md
+lenovo@DESKTOP-4FSP014:~/partner-fork$ cat tips/fatim.md
+Commit small changes often with clear messages.
+Never commit secrets; keep them in .env and ignore it.
+Automate repeated tasks with scripts and cron.
+lenovo@DESKTOP-4FSP014:~/partner-fork$ git add tips/fatim.md
+lenovo@DESKTOP-4FSP014:~/partner-fork$ git commit -m "Add Fatim's DevOps tips"
+[add-fatim-tip 2184dc3] Add Fatim's DevOps tips
+ 1 file changed, 3 insertions(+)
+ create mode 100644 tips/fatim.md
+lenovo@DESKTOP-4FSP014:~/partner-fork$ git push -u origin add-fatim-tip
+remote: This repository moved. Please use the new location:        
+remote:   git@github.com:smfatimabbas/DevOps-Assignment-1-partner.git        
+remote: 
+remote: Create a pull request for 'add-fatim-tip' on GitHub by visiting:        
+remote:      https://github.com/smfatimabbas/DevOps-Assignment-1-partner/pull/new/add-fatim-tip        
+remote: 
+To github.com:smfatimabbas/devops-assignment-1-partner.git
+ * [new branch]      add-fatim-tip -> add-fatim-tip
+branch 'add-fatim-tip' set up to track 'origin/add-fatim-tip'.
 ```
 
-- **My pull request to PARTNER_NAME:** PR_LINK_MINE
+- **My pull request to Ummesalma Abbas:** https://github.com/Ummesalma53/DevOps-Assignment-1/pull/1
   - Title: `Add Fatim's DevOps tips`
   - Description: *Adds `tips/fatim.md` with three short pieces of DevOps advice (small commits, keeping secrets out of Git, and automation). No other files changed.*
-- **PARTNER_NAME's pull request to me (reviewed, approved and merged by me):** PR_LINK_PARTNER
+- **Ummesalma Abbas's pull request to me (reviewed, approved and merged by me):** PR_LINK_PARTNER
 
 Explanation:
 A fork is my own copy of my partner's repository on GitHub, where I am allowed to push. I pushed my branch to the fork and opened a pull request asking my partner to merge it into their `main`. On my partner's PR to my repo I left two comments (one on a specific line), approved it and merged it, which added `PARTNER_TIPFILE` to my repository. Code review lets a second person catch mistakes before they reach `main`.
