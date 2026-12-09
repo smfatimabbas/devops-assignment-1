@@ -14,3 +14,4 @@ Git and GitHub, branching and pull requests, services and SSH, and Bash scriptin
 | `screenshots/` | Terminal screenshots linked from `answers.md` |
 | `notes.md`, `greeting.txt` | Files made in Part 4 (branching and merge conflict) |
 | `tips/` | DevOps tips added via my partner's pull request |
+Practice assignment for the DevOps midterm.
