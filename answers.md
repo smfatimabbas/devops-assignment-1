@@ -14,10 +14,10 @@
 
 ## Part 1, Question 1
 
-**Problem 1: Long, rare releases.** Two weeks of developer work then waits up to three months before going live. By then a release holds many changes, so it is big, risky and hard to debug, and users wait a long time for features. *DevOps fix:* continuous integration and continuous delivery. Every change is built and tested automatically and released in small batches, often (daily or weekly). Small releases are easier to test, and when one breaks it is easy to find the cause and roll it back.
+**Problem 1: Long, rare releases.** Two weeks of developer has to work and then waits up to three months before going live. By then a release holds many changes, so it is big, risky and hard to debug, and users wait a long time for features. *DevOps fix:* continuous integration and continuous delivery. Every change is built and tested automatically and released in small batches, often (daily or weekly). Small releases are easier to test, and when one breaks it is easy to find the cause and roll it back.
 
-**Problem 2: Silos and blame.** Developers and operations work as separate teams with different goals. Dev wants change, Ops wants stability, and when something breaks they blame each other instead of fixing the cause. *DevOps fix:* a shared-responsibility culture. Dev and Ops own the release together, share the same tools and dashboards, and hold blameless post-incident reviews that look at what failed in the process, not who to blame.
-
+**Problem 2: Silos and blame.** Developers and operations work as separate teams with different goals. Dev. wants change, Ops. wants stability, and when something breaks they blame each other instead of fixing the cause. *DevOps fix:* a shared-responsibility culture. Dev and Ops own the release together, share the same tools and dashboards, and hold blameless post-incident reviews that look at what failed in the process, not who to blame.
+e
 ## Part 1, Question 2
 
 | # | Stage | Free tool from this course |
@@ -64,7 +64,7 @@
 
 ---
 
-# Part 2: Linux command line
+# Part 2: Linux command
 
 ## Part 2, Task 1
 
