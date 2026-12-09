@@ -76,7 +76,18 @@ ls -R ~/assignment/linux
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p2t1]
+lenovo@DESKTOP-4FSP014:~$ mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+lenovo@DESKTOP-4FSP014:~$ ls -R ~/assignment/linux
+/home/lenovo/assignment/linux:
+data
+
+/home/lenovo/assignment/linux/data:
+archive
+reports
+
+/home/lenovo/assignment/linux/data/archive:
+
+/home/lenovo/assignment/linux/data/reports:
 ```
 
 Explanation:
@@ -95,7 +106,15 @@ ls -l
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p2t2]
+lenovo@DESKTOP-4FSP014:~$ cd ~/assignment/linux
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ touch report.txt run.sh
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ chmod 640 report.txt
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ chmod 754 run.sh
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ ls -l
+total 4
+drwxr-xr-x 4 lenovo lenovo 4096 Dec  9 22:22 data
+-rw-r----- 1 lenovo lenovo    0 Dec  9 22:22 report.txt
+-rwxr-xr-- 1 lenovo lenovo    0 Dec  9 22:22 run.sh
 ```
 
 ![Part 2 Task 2](screenshots/p2t2.png)
@@ -118,7 +137,15 @@ grep ERROR server.log | grep disk
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p2t3]
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ printf 'INFO start\nERROR disk full\nINFO user login\nWARN slow response\nERROR timeout\nINFO user logout\nERROR disk full\nINFO backup done\nWARN memory high\nERROR timeout\nINFO restart\nERROR disk full\n' > server.log
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ grep ERROR server.log | wc -l
+5
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ grep WARN server.log | wc -l
+2
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ grep ERROR server.log | grep disk
+ERROR disk full
+ERROR disk full
+ERROR disk full
 ```
 
 Explanation:
@@ -146,7 +173,24 @@ sleep 1; ps aux | grep "[s]leep 600" || echo "no sleep 600 process is running no
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p2t4]
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ sleep 600 &
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ ps aux | grep "[s]leep 600"
+lenovo      2574  0.0  0.2  17652  8296 pts/0    S+   22:27   0:00 sleep 600
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ PID=$(ps -C sleep -o pid= | tail -n 1 | tr -d " ")
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ echo "PID found with ps: $PID"
+PID found with ps: 2574
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ kill $PID
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ sleep 1; ps aux | grep "[s]leep 600" || echo "no sleep 600 process is running now"
+no sleep 600 process is running now
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ sleep 600 &
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ ps aux | grep "[s]leep 600"
+lenovo      2626  0.0  0.2  17652  8028 pts/0    S+   22:27   0:00 sleep 600
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ PID=$(ps -C sleep -o pid= | tail -n 1 | tr -d " ")
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ echo "PID found with ps: $PID"
+PID found with ps: 2626
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ kill -9 $PID
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ sleep 1; ps aux | grep "[s]leep 600" || echo "no sleep 600 process is running now"
+no sleep 600 process is running now
 ```
 
 ![Part 2 Task 4](screenshots/p2t4.png)
@@ -165,7 +209,22 @@ sudo apt update
 
 Output:
 ```text
-PASTE YOUR OUTPUT HERE [p2t5]
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ whoami
+lenovo
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ groups
+lenovo adm cdrom sudo dip plugdev users
+lenovo@DESKTOP-4FSP014:~/assignment/linux$ sudo apt update
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+Hit:1 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+133 packages can be upgraded. Run 'apt list --upgradable' to see them.
 ```
 
 Explanation:
